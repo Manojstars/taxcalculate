@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxcalculate — Tax Practice · DEMO — sample data</title>
+<link rel="stylesheet" href="./demo.css">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./vendor/shoelace/themes/light.css">
+<link rel="stylesheet" href="./vendor/shoelace/themes/dark.css">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./vendor/shoelace/shoelace.js"></script>
+</head>
+<body>
+<div class="demo-banner" role="note">DEMO — sample data only. Everything runs in your browser; nothing is sent to a server.</div>
+<div class="shell">
+  <aside class="rail" aria-label="Modules">
+    <div class="rail-brand">
+      <div class="rail-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      </div>
+      <div class="rail-word">
+        <div class="name">Taxcalculate</div>
+        <div class="sub">Tax practice · AY 2026-27</div>
+      </div>
+    </div>
+    <nav id="module-nav" aria-label="Module navigation">
+      <div class="nav-label">Workspace</div>
+      <button class="rail-item" data-nav="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="5"/><rect x="13" y="10" width="8" height="11"/><rect x="3" y="13" width="8" height="8"/></svg>
+        Dashboard
+      </button>
+      <button class="rail-item" data-nav="clients">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M21 20c0-2.8-1.9-4.7-4.5-5.3"/></svg>
+        Clients
+      </button>
+      <button class="rail-item" data-nav="mismatches">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg>
+        Mismatch centre
+        <span class="tag hidden" id="nav-mismatch-count"></span>
+      </button>
+      <div class="nav-label">Modules</div>
+      <div id="module-list"></div>
+    </nav>
+    <div class="rail-foot">
+      <span class="dot" aria-hidden="true"></span><span id="rail-mode">Checking mode…</span><br>
+      AI prepares. You file on the portal yourself — no portal passwords are stored here.
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <span class="crumb" id="crumb">Dashboard</span>
+      <div class="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="global-search" type="search" placeholder="Search clients by name or PAN" aria-label="Search clients by name or PAN">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <span class="mode-badge" id="mode-badge">…</span>
+      <button class="icon-btn" id="theme-toggle" title="Switch theme" aria-label="Switch theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg>
+      </button>
+    </header>
+    <main class="content" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="toasts toasts-assertive" id="toasts-assertive" aria-live="assertive" role="alert"></div>
+
+<script src="./demo-shim.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

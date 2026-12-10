@@ -1,0 +1,14 @@
+import "./components/alert/alert.js";
+import "./components/badge/badge.js";
+import "./components/button/button.js";
+import "./components/dialog/dialog.js";
+import "./components/icon/icon.js";
+import "./components/input/input.js";
+import "./components/option/option.js";
+import "./components/popup/popup.js";
+import "./components/select/select.js";
+import "./components/skeleton/skeleton.js";
+import "./components/tab/tab.js";
+import "./components/tab-group/tab-group.js";
+import "./components/tab-panel/tab-panel.js";
+import "./components/visually-hidden/visually-hidden.js";

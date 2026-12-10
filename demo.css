@@ -1,0 +1,16 @@
+/* Taxcalculate demo-only additions: the DEMO banner strip.
+   Uses the app's own OKLCH tokens from style.css; no new colours. */
+.demo-banner {
+  background: var(--n10);
+  color: var(--n1);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 7px 16px;
+}
+html[data-theme="dark"] .demo-banner {
+  background: var(--n2);
+  color: var(--n10);
+}
