@@ -21,6 +21,13 @@ regime computation, and a cross-client mismatch centre.
   configured. Uploaded files are never read or retained by this demo.
 - Income Tax is the active module; TDS, Notices and GST are honestly
   labelled planned stubs.
+- **`purchase.html`** is a clean-room replica of a legacy tax-software
+  order form (recon notes in `replica/`): buyer + contact sections, a
+  21-item software list with honest Available now / Planned / Coming
+  soon tags, two generic payment-gateway options plus a placeholder
+  UPI QR, a local canvas captcha, and a demo checkout that saves the
+  order only to `localStorage` (`taxcalculate-demo-orders-v1`). No
+  prices are shown (none are published yet), no payment is taken.
 
 ## The full version
 

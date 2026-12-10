@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxcalculate — Purchase / Order · DEMO — sample data</title>
+<link rel="stylesheet" href="./demo.css">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./vendor/shoelace/themes/light.css">
+<link rel="stylesheet" href="./vendor/shoelace/themes/dark.css">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./purchase.css">
+<script type="module" src="./vendor/shoelace/shoelace.js"></script>
+</head>
+<body>
+<div class="demo-banner" role="note">DEMO — sample data only. Everything runs in your browser; nothing is sent to a server.</div>
+<div class="shell">
+  <aside class="rail" aria-label="Modules">
+    <div class="rail-brand">
+      <div class="rail-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      </div>
+      <div class="rail-word">
+        <div class="name">Taxcalculate</div>
+        <div class="sub">Tax practice · AY 2026-27</div>
+      </div>
+    </div>
+    <nav aria-label="Purchase navigation">
+      <div class="nav-label">Workspace</div>
+      <a class="rail-item" href="./index.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Back to the workspace
+      </a>
+      <div class="nav-label">Buy</div>
+      <span class="rail-item active" aria-current="page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 5h16l-1.5 9h-12z"/><path d="M6 5 5 3H2M9 20a1.5 1.5 0 1 0 0 .01M17 20a1.5 1.5 0 1 0 0 .01"/></svg>
+        Purchase / Order
+      </span>
+    </nav>
+    <div class="rail-foot">
+      <span class="dot" aria-hidden="true"></span>Demo mode<br>
+      Orders are saved only in your browser. No payment is taken on this page.
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <span class="crumb">Purchase / Order</span>
+      <span class="mode-badge">Demo</span>
+      <button class="icon-btn" id="theme-toggle" title="Switch theme" aria-label="Switch theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg>
+      </button>
+    </header>
+
+    <main class="content purchase-main">
+      <div class="order-head">
+        <h1>Order form</h1>
+        <p class="muted">Tell us who is buying and which software you want. This is a demo order form — submitting saves the order in your browser only, takes no payment, and sends nothing to a server.</p>
+      </div>
+
+      <div class="form-banner hidden" id="form-error-banner" role="alert"></div>
+
+      <form id="order-form" novalidate>
+        <!-- 1 · Personal Information -->
+        <section class="card order-section" aria-labelledby="sec-personal">
+          <div class="card-head"><span class="step">1</span><h3 id="sec-personal">Personal Information</h3></div>
+          <div class="card-pad form-grid">
+            <div class="field span-2" data-field="orgName">
+              <label for="f-orgName">Organisation / Firm Name <span class="req">*</span></label>
+              <input class="input" id="f-orgName" type="text" autocomplete="organization">
+              <div class="err-msg hidden" data-error-for="orgName" role="alert"></div>
+            </div>
+            <div class="field" data-field="gstin">
+              <label for="f-gstin">GSTIN No.</label>
+              <input class="input" id="f-gstin" type="text" maxlength="15" placeholder="22ABCDE1234F1Z5">
+              <label class="checkline"><input type="checkbox" id="f-gstinNA"> Tick if not applicable</label>
+              <div class="err-msg hidden" data-error-for="gstin" role="alert"></div>
+            </div>
+            <div class="field" data-field="houseNo">
+              <label for="f-houseNo">House No. / Flat No. <span class="req">*</span></label>
+              <input class="input" id="f-houseNo" type="text" autocomplete="address-line1">
+              <div class="err-msg hidden" data-error-for="houseNo" role="alert"></div>
+            </div>
+            <div class="field span-2" data-field="street">
+              <label for="f-street">Street / Area</label>
+              <input class="input" id="f-street" type="text" autocomplete="address-line2">
+              <div class="err-msg hidden" data-error-for="street" role="alert"></div>
+            </div>
+            <div class="field" data-field="pincode">
+              <label for="f-pincode">Pincode <span class="req">*</span></label>
+              <input class="input" id="f-pincode" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code">
+              <div class="err-msg hidden" data-error-for="pincode" role="alert"></div>
+            </div>
+            <div class="field" data-field="state">
+              <label for="f-state">State <span class="req">*</span></label>
+              <select class="input" id="f-state" autocomplete="address-level1">
+                <option value="">Select state</option>
+                <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+                <option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+              </select>
+              <div class="err-msg hidden" data-error-for="state" role="alert"></div>
+            </div>
+            <div class="field" data-field="city">
+              <label for="f-city">City <span class="req">*</span></label>
+              <input class="input" id="f-city" type="text" autocomplete="address-level2">
+              <div class="err-msg hidden" data-error-for="city" role="alert"></div>
+            </div>
+            <div class="field" data-field="country">
+              <label for="f-country">Country <span class="req">*</span></label>
+              <select class="input" id="f-country" autocomplete="country-name">
+                <option selected>India</option>
+                <option>United Arab Emirates</option><option>Singapore</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Oman</option><option>Bahrain</option><option>Malaysia</option><option>Nepal</option><option>Bangladesh</option><option>Sri Lanka</option><option>Bhutan</option><option>Maldives</option><option>Mauritius</option><option>Kenya</option><option>South Africa</option><option>Nigeria</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Ireland</option><option>Switzerland</option><option>Spain</option><option>Italy</option><option>Japan</option><option>China</option><option>Hong Kong</option><option>Indonesia</option><option>Thailand</option><option>Vietnam</option><option>Philippines</option><option>New Zealand</option><option>Brazil</option><option>Mexico</option><option>Israel</option><option>Egypt</option><option>Pakistan</option><option>Afghanistan</option><option>Myanmar</option><option>Fiji</option>
+              </select>
+              <div class="err-msg hidden" data-error-for="country" role="alert"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 · Contact Information -->
+        <section class="card order-section" aria-labelledby="sec-contact">
+          <div class="card-head"><span class="step">2</span><h3 id="sec-contact">Contact Information</h3></div>
+          <div class="card-pad form-grid">
+            <div class="field" data-field="phone">
+              <label for="f-phone">Phone <span class="req">*</span></label>
+              <input class="input" id="f-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel">
+              <div class="err-msg hidden" data-error-for="phone" role="alert"></div>
+            </div>
+            <div class="field" data-field="altMobile">
+              <label for="f-altMobile">Alternative Mobile No.</label>
+              <input class="input" id="f-altMobile" type="tel" inputmode="numeric" maxlength="10">
+              <div class="err-msg hidden" data-error-for="altMobile" role="alert"></div>
+            </div>
+            <div class="field" data-field="contactPerson">
+              <label for="f-contactPerson">Contact Person Name <span class="req">*</span></label>
+              <input class="input" id="f-contactPerson" type="text" autocomplete="name">
+              <div class="err-msg hidden" data-error-for="contactPerson" role="alert"></div>
+            </div>
+            <div class="field" data-field="mobile">
+              <label for="f-mobile">Mobile No. <span class="req">*</span></label>
+              <input class="input" id="f-mobile" type="tel" inputmode="numeric" maxlength="10">
+              <div class="err-msg hidden" data-error-for="mobile" role="alert"></div>
+            </div>
+            <div class="field" data-field="email">
+              <label for="f-email">Email ID <span class="req">*</span></label>
+              <input class="input" id="f-email" type="email" autocomplete="email">
+              <div class="err-msg hidden" data-error-for="email" role="alert"></div>
+            </div>
+            <div class="field" data-field="altEmail">
+              <label for="f-altEmail">Alternative Email ID</label>
+              <input class="input" id="f-altEmail" type="email">
+              <div class="err-msg hidden" data-error-for="altEmail" role="alert"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 · Software For Purchase -->
+        <section class="card order-section" aria-labelledby="sec-software">
+          <div class="card-head"><span class="step">3</span><h3 id="sec-software">Software For Purchase</h3></div>
+          <div class="card-pad">
+            <div class="field" data-field="software">
+              <div class="product-list" id="product-list"></div>
+              <p class="help">No prices are shown — Taxcalculate does not publish a price list yet. Ticking a Planned or Coming soon item records your interest; nothing is charged for it in this demo.</p>
+              <div class="err-msg hidden" data-error-for="software" role="alert"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 · Payment Gateway Options -->
+        <section class="card order-section" aria-labelledby="sec-payment">
+          <div class="card-head"><span class="step">4</span><h3 id="sec-payment">Payment Gateway Options</h3></div>
+          <div class="card-pad">
+            <div class="field" data-field="payment">
+              <div class="option-list" role="radiogroup" aria-label="Payment gateway options">
+                <label class="option-item">
+                  <input type="radio" name="payment" value="gateway-a" checked>
+                  <span><span class="option-title">Gateway A</span><br>
+                  <span class="option-sub">All banks credit / debit cards, net banking · Convenience charges 2%</span></span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="payment" value="gateway-b">
+                  <span><span class="option-title">Gateway B</span><br>
+                  <span class="option-sub">All banks credit / debit cards · Convenience charges 2.5%</span></span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="payment" value="upi">
+                  <span><span class="option-title">UPI</span><br>
+                  <span class="option-sub">Scan the QR code in the section below with any UPI app</span></span>
+                </label>
+              </div>
+              <div class="err-msg hidden" data-error-for="payment" role="alert"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 · User Information -->
+        <section class="card order-section" aria-labelledby="sec-user">
+          <div class="card-head"><span class="step">5</span><h3 id="sec-user">User Information</h3></div>
+          <div class="card-pad">
+            <div class="field" data-field="userType">
+              <div class="option-list" role="radiogroup" aria-label="User type">
+                <label class="option-item">
+                  <input type="radio" name="userType" value="professional">
+                  <span><span class="option-title">Professional</span><br>
+                  <span class="option-sub">C.A., advocates, tax preparers only</span></span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="userType" value="corporate">
+                  <span><span class="option-title">Corporate</span><br>
+                  <span class="option-sub">Pvt. Ltd., Ltd., banks</span></span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="userType" value="other">
+                  <span><span class="option-title">Other</span></span>
+                </label>
+              </div>
+              <div class="err-msg hidden" data-error-for="userType" role="alert"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 · Captcha -->
+        <section class="card order-section" aria-labelledby="sec-captcha">
+          <div class="card-head"><span class="step">6</span><h3 id="sec-captcha">Captcha</h3></div>
+          <div class="card-pad">
+            <div class="field" data-field="captcha">
+              <div class="captcha-row">
+                <canvas id="captcha-canvas" width="170" height="52" role="img" aria-label="Captcha image. Activate Refresh for a new image if you cannot read it."></canvas>
+                <div class="captcha-field">
+                  <label for="f-captcha">Enter Text <span class="req">*</span></label>
+                  <input class="input" id="f-captcha" type="text" autocomplete="off" autocapitalize="characters">
+                </div>
+                <button class="btn" type="button" id="captcha-refresh">Refresh image</button>
+              </div>
+              <p class="help">Click the image or Refresh for a new one. Letters are not case-sensitive.</p>
+              <div class="err-msg hidden" data-error-for="captcha" role="alert"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 · UPI -->
+        <section class="card order-section" aria-labelledby="sec-upi">
+          <div class="card-head"><span class="step">7</span><h3 id="sec-upi">Pay by UPI</h3></div>
+          <div class="card-pad upi-row">
+            <canvas id="qr-canvas" width="150" height="150" role="img" aria-label="Placeholder QR pattern — not a real payment code"></canvas>
+            <div class="upi-note">
+              <h3>Scan QR Code</h3>
+              <p class="muted">An easy and convenient way to transfer money from payment apps like BHIM, PhonePe, Paytm, Google Pay, etc.</p>
+              <p class="help"><strong>Demo QR</strong> — this pattern is a placeholder drawn by this page. Payments are not live yet, so do not send money to any code shown here.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="order-actions">
+          <button class="btn primary" type="submit" id="place-order">Place order</button>
+          <span class="small muted">Demo order — no payment is taken and nothing is sent to a server.</span>
+        </div>
+      </form>
+
+      <!-- confirmation -->
+      <section class="card confirmation hidden" id="confirmation" aria-labelledby="conf-heading">
+        <div class="card-head"><h3 id="conf-heading" tabindex="-1">Order placed — demo</h3></div>
+        <div class="card-pad">
+          <p>Your order reference is <span class="conf-ref" id="conf-ref"></span></p>
+          <dl class="summary-list" id="conf-summary"></dl>
+          <p class="help">Demo order — saved only in your browser, no payment taken, nothing sent to a server. In the full version this step hands off to the payment option you chose.</p>
+          <div class="order-actions">
+            <button class="btn primary" type="button" id="download-summary">Download order summary (.txt)</button>
+            <button class="btn" type="button" id="place-another">Place another order</button>
+            <a class="btn ghost" href="./index.html">Back to the workspace</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="seller-foot">
+        Sold by Taxcalculate · This page is a browser-only demo of the Taxcalculate order form.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="./purchase.js"></script>
+</body>
+</html>

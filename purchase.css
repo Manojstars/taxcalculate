@@ -1,0 +1,100 @@
+/* Taxcalculate demo — purchase / order form page.
+   Loaded AFTER style.css; every colour below is an app token
+   (var(--…)) — no literals, so light and dark themes both hold. */
+
+.purchase-main { max-width: 880px; }
+
+.order-head { margin-bottom: 16px; }
+.order-head h1 { margin-bottom: 4px; }
+
+.order-section { margin-bottom: 16px; }
+.order-section .card-head .step {
+  font-family: "Archivo", sans-serif; font-weight: 700;
+  color: var(--brand-text); font-size: 13px;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid .span-2 { grid-column: span 2; }
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .span-2 { grid-column: span 1; }
+}
+
+.req { color: var(--err-text); font-weight: 700; }
+.hidden { display: none; }
+
+.checkline {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-2); cursor: pointer;
+}
+.checkline input { width: 16px; height: 16px; accent-color: var(--brand); }
+
+/* software list */
+.product-list {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+@media (max-width: 700px) { .product-list { grid-template-columns: 1fr; } }
+.product-item {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 8px 12px; cursor: pointer; background: var(--surface);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.product-item:hover { background: var(--hover); }
+.product-item input { width: 16px; height: 16px; accent-color: var(--brand); flex: 0 0 16px; }
+.product-item .product-name { flex: 1; font-size: 13px; }
+.tag {
+  font-size: 11px; font-weight: 600; line-height: 18px; padding: 0 6px;
+  border-radius: var(--radius); border: 1px solid var(--border-strong);
+  color: var(--text-2); white-space: nowrap;
+}
+.tag-now { border-color: var(--ok); color: var(--ok-text); background: var(--ok-tint); }
+.tag-planned { border-color: var(--warn); color: var(--warn-text); background: var(--warn-tint); }
+
+/* radio option rows (payment gateways + user types) */
+.option-list { display: flex; flex-direction: column; gap: 8px; }
+.option-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px; cursor: pointer; background: var(--surface);
+  transition: background var(--dur) var(--ease);
+}
+.option-item:hover { background: var(--hover); }
+.option-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--brand); flex: 0 0 16px; }
+.option-item .option-title { font-weight: 600; color: var(--heading); }
+.option-item .option-sub { font-size: 12px; color: var(--text-2); }
+
+/* captcha */
+.captcha-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+#captcha-canvas {
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  cursor: pointer; background: var(--surface-2);
+}
+.captcha-field { flex: 1; min-width: 180px; }
+
+/* UPI block */
+.upi-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#qr-canvas { border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.upi-note { flex: 1; min-width: 220px; }
+
+/* error banner + confirmation */
+.form-banner {
+  border: 1px solid var(--err); background: var(--err-tint);
+  color: var(--err-text); border-radius: var(--radius);
+  padding: 12px 16px; font-weight: 600; margin-bottom: 16px;
+}
+.confirmation .card-head { border-bottom: 3px double var(--border-strong); }
+.conf-ref {
+  font-family: "Archivo", sans-serif; font-size: 20px; font-weight: 700;
+  color: var(--heading); font-variant-numeric: tabular-nums;
+}
+.summary-list { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; margin: 0; }
+.summary-list dt { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.summary-list dd { margin: 0; }
+@media (max-width: 700px) { .summary-list { grid-template-columns: 1fr; } }
+
+.order-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.seller-foot {
+  margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text-2);
+}

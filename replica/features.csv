@@ -1,0 +1,47 @@
+id,screen,area,source_structure,our_implementation,priority,status,notes
+F-01,S-P01,Personal Information,Organisation/Firm Name (text; required),Organisation / Firm Name (text; required),must,built,Generic label only
+F-02,S-P01,Personal Information,GSTIN No. (text; optional),GSTIN (text; optional; format-validated when present),must,built,Pattern ^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$
+F-03,S-P01,Personal Information,"Tick if not Applicable (checkbox for GSTIN)",Not applicable (checkbox; clears and disables GSTIN),must,built,
+F-04,S-P01,Personal Information,House No./Flat No. (text; required),House No. / Flat No. (text; required),must,built,
+F-05,S-P01,Personal Information,Street/Area (text),Street / Area (text),must,built,
+F-06,S-P01,Personal Information,Pincode (text; required),Pincode (text; required; 6 digits),must,built,
+F-07,S-P01,Personal Information,State (required),State (select; required; all Indian states and UTs),must,built,Source control type not visible in text fetch; select chosen for validity
+F-08,S-P01,Personal Information,City (text; required),City (text; required),must,built,
+F-09,S-P01,Personal Information,Country (required),Country (select; required; India default),must,built,
+F-10,S-P01,Contact Information,Phone (required),Phone (required; 10-digit Indian number),must,built,
+F-11,S-P01,Contact Information,Alternative Mobile No.,Alternative Mobile No. (10-digit when present),should,built,
+F-12,S-P01,Contact Information,Contact Person Name (required),Contact Person Name (required),must,built,
+F-13,S-P01,Contact Information,Mobile No. (required),Mobile No. (required; 10-digit Indian number),must,built,
+F-14,S-P01,Contact Information,Email ID (required),Email ID (required; format-validated),must,built,
+F-15,S-P01,Contact Information,Alternative Email ID,Alternative Email ID (format-validated when present),should,built,
+F-16,S-P01,Software For Purchase,Income-tax software checkbox,Income Tax [Available now],must,built,Only module live in Taxcalculate today
+F-17,S-P01,Software For Purchase,e-TDS solution checkbox,TDS [Planned],must,built,App module state: planned
+F-18,S-P01,Software For Purchase,Balance sheet and audit report checkbox,Balance Sheet & Audit [Coming soon],should,built,Selectable as expression of interest
+F-19,S-P01,Software For Purchase,Financial-solution (CMA) checkbox,CMA / Financial Statements [Coming soon],should,built,
+F-20,S-P01,Software For Purchase,Assessment-order check checkbox,Assessment Order Check [Coming soon],should,built,
+F-21,S-P01,Software For Purchase,MCA e-solution checkbox,ROC / MCA [Coming soon],should,built,
+F-22,S-P01,Software For Purchase,Online document management checkbox,Document Management [Coming soon],should,built,
+F-23,S-P01,Software For Purchase,Payroll (standard edition) checkbox,Payroll — Standard [Coming soon],should,built,
+F-24,S-P01,Software For Purchase,XBRL (limited edition) checkbox,XBRL [Coming soon],should,built,
+F-25,S-P01,Software For Purchase,Practice-watch professional checkbox,Practice Watch [Coming soon],should,built,
+F-26,S-P01,Software For Purchase,GST software checkbox,GST [Planned],must,built,App module state: planned
+F-27,S-P01,Software For Purchase,E-way bill add-on for Tally checkbox,E-Way Bill (Tally add-on) [Planned],should,built,GST family
+F-28,S-P01,Software For Purchase,Cloud backup checkbox,Cloud Backup [Coming soon],should,built,
+F-29,S-P01,Software For Purchase,Cloud backup AI checkbox,Cloud Backup AI [Coming soon],should,built,
+F-30,S-P01,Software For Purchase,Bank reconciliation checkbox,Bank Reconciliation [Coming soon],should,built,
+F-31,S-P01,Software For Purchase,E-invoice add-on for Tally checkbox,E-Invoice (Tally add-on) [Planned],should,built,GST family
+F-32,S-P01,Software For Purchase,Website checkbox,Website [Coming soon],could,built,
+F-33,S-P01,Software For Purchase,TDS Tally add-on checkbox,TDS (Tally add-on) [Planned],should,built,TDS family
+F-34,S-P01,Software For Purchase,GST invoice checkbox,GST Invoice [Planned],should,built,GST family
+F-35,S-P01,Software For Purchase,26AS utility checkbox,26AS Import [Available now],should,built,"26AS cross-check is part of the live Income Tax flow in the demo"
+F-36,S-P01,Software For Purchase,Common software-description checkbox,Software Description File (Common) [Coming soon],could,built,Generic mapping of the source's common-description item
+F-37,S-P01,Payment Gateway Options,"Gateway 1: cards + net banking, 2% convenience charge","Gateway A — Card / Net Banking (2% convenience charge) radio",must,built,Generic gateway names; no real payment
+F-38,S-P01,Payment Gateway Options,"Gateway 2: cards, 2.5% convenience charge","Gateway B — Card (2.5% convenience charge) radio",must,built,Generic gateway names; no real payment
+F-39,S-P01,User Information,Professional radio (CA/advocates/tax preparers only),Professional radio (CA / advocates / tax preparers),must,built,Required group
+F-40,S-P01,User Information,Corporate radio (Pvt Ltd/Ltd/banks),Corporate radio (Pvt. Ltd. / Ltd. / banks),must,built,
+F-41,S-P01,User Information,Other radio,Other radio,must,built,
+F-42,S-P01,Captcha,Image captcha with refresh link and text entry,Canvas captcha (6 chars) generated locally; click image or Refresh button for a new one; case-insensitive check,must,built,Source captcha image/service cannot be cloned
+F-43,S-P01,UPI,QR heading + line about UPI apps + QR image,UPI section with self-drawn placeholder QR pattern labelled Demo QR,must,built,Source QR points at the seller's real account; never copied
+F-44,S-P01,Footer,Seller legal name in footer,Seller line: Taxcalculate,must,built,Our seller identity only
+F-45,S-P01,Flow,Submit hands off to chosen payment gateway,Submit validates then shows in-page confirmation with generated order reference; order saved to localStorage only,must,adapted,Demo boundary: no payment is taken and nothing is sent to a server
+F-46,S-P01,Flow,Order confirmation (post-gateway),Confirmation panel: order ref TC-2026-#### + buyer/software/user-type/payment summary + Download order summary (.txt) + Place another order,must,built,
